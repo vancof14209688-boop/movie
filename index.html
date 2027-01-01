@@ -1,11 +1,36 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>My Video Player</title>
+
+    <style>
+        body {
+            margin: 0;
+            background: #111;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        iframe {
+            width: 90%;
+            max-width: 1000px;
+            aspect-ratio: 16 / 9;
+            border: none;
+        }
+    </style>
 </head>
 <body>
-    <video controls="" autoplay="" name="media" crossorigin="anonymous"><source src="https://pub-a765a50597e84f049b403bb2b72307e5.r2.dev/190884f18433c0c20425c50c41a76095/Ready.Or.Not.2.Here.I.Come.2026.1080P.10bit.Web-Dl.English.Msubs.MoviesMod.farm.mkv" type="video/matroska"></video>
+
+    <iframe
+        src="https://drive.google.com/file/d/10WPHOIS1NTtHnxLUMNunaltUPhgB3Z7R/preview"
+        allow="autoplay; fullscreen"
+        allowfullscreen>
+    </iframe>
+
 </body>
 </html>
