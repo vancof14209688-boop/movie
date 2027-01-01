@@ -7,30 +7,95 @@
     <title>My Video Player</title>
 
     <style>
+        html {
+            background-color: #111;
+        }
         body {
+            position: relative;
             margin: 0;
             background: #111;
             display: flex;
             justify-content: center;
             align-items: center;
             min-height: 100svh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
-
+* {
+    margin: 0;
+    padding: 0;
+    flex-shrink: 0;
+    scrollbar-width: none;
+}
         iframe {
-height: 100svh;
-width: 100svw;
+            
             aspect-ratio: 16 / 9;
             border: none;
+    width: 100svw;
+    height: 100svh;
+    display: none;
+        }
+        .movies {
+position: fixed;
+            top: 0;
+            left: 0;
+max-height: 100svh;
+max-width: 100svw;
+z-index: +999;
+background-color: red;
+        }
+        .name {
+            border: none;
+            outline: none;
+            background-color: rgb(129, 16, 47);
+            padding: 2svh 2.5svw;
+            max-width: 90svw;
+            max-height: 50svh;
+            border-radius: calc(1svh + 1svw);
+            margin: 1svw;
+            color: white;
+        }
+        .movies-name-container {
+            max-height: 100svh;
+            max-width: 100svw;
+            overflow-y: scroll;
+            display: flex;
+            flex-wrap: wrap;
         }
     </style>
 </head>
 <body>
+    <section class="movies-name-container">
 
-    <iframe
+        <button class="name" data-movie="trouble">Don't trouble the trouble</button>
+        <button class="name" data-movie="peninsula">Peninsula</button>
+        
+    </section>
+    <section class="movies">
+
+        <iframe data-movie="trouble"
         src="https://drive.google.com/file/d/10WPHOIS1NTtHnxLUMNunaltUPhgB3Z7R/preview"
-        allow="autoplay; fullscreen"
+        allow=" fullscreen"
         allowfullscreen>
     </iframe>
+        <iframe data-movie="peninsula"
+        src="https://drive.google.com/file/d/1BAf5t5vNooAuc64_Z7vdwtYqX0vxVoMr/preview"
+        allow=" fullscreen"
+        allowfullscreen>
+    </iframe>
+</section>
 
+<script>
+    document.addEventListener("click" , (e) => {
+        if (e.target.classList.contains("name") || e.target.closest(".name")) {
+            let btn = e.target.classList.contains("name") ? e.target : e.target.closest(".name")
+            let name = btn.getAttribute("data-movie");
+            let movie = document.querySelector(`iframe[data-movie="${CSS.escape(name)}"]`);
+            if (movie)
+            movie.style.display = "block"
+        }
+    })
+</script>
 </body>
 </html>
